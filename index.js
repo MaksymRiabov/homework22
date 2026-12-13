@@ -112,11 +112,11 @@ console.log(`Всі працівники старше 20 років: ${olderThan
 const salaryCheck = employees.some(({ salary }) => salary > 4000);
 console.log(`Є хоча б один працівник із зарплатою вище 4000: ${salaryCheck}`);
 
-const skillsCheck = employees.every(({ skills }) => skills[0] !== undefined);
+const skillsCheck = employees.every(({ skills }) => skills.length > 0);
 console.log(`Всі працівники мають хоча б одну навичку: ${skillsCheck}`);
 
 const experienceCheck = employees.some(
-  ({ isActive, experience }) => isActive === false && experience >= 5
+  ({ isActive, experience }) => isActive === false && experience > 5
 );
 console.log(
   `Є хоча б один неактивний працівник з досвідом більше 5 років: ${experienceCheck}`
@@ -137,9 +137,9 @@ const filteredHobbies = allHobbies.filter(
 );
 console.log(filteredHobbies);
 
-const individualSkills = employees
-  .map(({ name, skills }) => `${name}: ${skills}`)
-  .join(', ');
+const individualSkills = employees.map(
+  ({ name, skills }) => `${name}: ${skills.join(', ')}`
+);
 console.log(individualSkills);
 
 const flatSkills = employees.map(({ skills }) => skills).flat(1);
@@ -232,16 +232,15 @@ const employeesNumber = employees.reduce((acc, { department }) => {
 console.log(employeesNumber);
 
 // 6. Комбінування методів масивів
-const sortedInactiveExp = employees.reduce(
-  (acc, { isActive, experience, name }) => {
+const sortedInactiveExp = employees
+  .reduce((acc, { isActive, experience, name }) => {
     if (!isActive && experience > 3) {
       acc.push(name);
     }
     return acc;
-  },
-  []
-);
-console.log(sortedInactiveExp); // ім'я лише одне, тому не здійснював сортування
+  }, [])
+  .toSorted((a, b) => a.name.localeCompare(b.name));
+console.log(sortedInactiveExp);
 
 const devEmployees = employees
   .reduce((acc, { name, department, experience }) => {
@@ -255,11 +254,7 @@ console.log(devEmployees);
 
 const devSkills = employees
   .filter(employee => employee.department === 'Development')
-  .reduce((acc, { skills }) => {
-    acc.push(skills);
-    return acc;
-  }, [])
-  .flat(1);
+  .flatMap(({ skills }) => skills);
 console.log(devSkills);
 
 const activeProjects = employees

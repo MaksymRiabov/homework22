@@ -239,7 +239,7 @@ const sortedInactiveExp = employees
     }
     return acc;
   }, [])
-  .toSorted((a, b) => a.name.localeCompare(b.name));
+  .toSorted((a, b) => a.localeCompare(b));
 console.log(sortedInactiveExp);
 
 const devEmployees = employees
